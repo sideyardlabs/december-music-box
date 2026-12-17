@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+private/
+tmp/
+*.local.json
+十二月八音盒*.html

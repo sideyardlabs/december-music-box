@@ -1,0 +1,238 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十二月八音盒 · Le Carrousel de Noël</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#ffefd3;--gold:#f0c78b}
+body{margin:0;background:#080e1c;color:var(--ink);font:14px "PingFang SC",sans-serif}
+main{height:100svh;min-height:520px;position:relative;isolation:isolate;overflow:hidden;background:#340615}
+main:before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse min(39vh,49vw) 5% at 50% 88%,#070107 0%,#0b0204bb 48%,transparent 100%)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:9px;background:none;border:0;padding:0;transition:.26s}
+button:hover{filter:brightness(1.29)}
+svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}
+#stage{position:absolute;inset:0;touch-action:none;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block;width:100%;height:100%}
+#stars{position:absolute;inset:0;pointer-events:none}
+#stars i{position:absolute;color:#ffdda1;animation:pulse 3s ease-in-out infinite alternate}
+@keyframes pulse{to{opacity:.22;transform:scale(.68)}}
+nav{position:absolute;inset:0;pointer-events:none;z-index:2}
+nav button{pointer-events:auto;position:absolute;top:clamp(32px,8vh,96px);width:clamp(44px,6vh,70px);aspect-ratio:1;border:1px solid #d0974c;border-radius:50%;background:radial-gradient(circle at 39% 28%,#a72332,#540b1a 67%);color:#ffdf96;box-shadow:0 4px 8px #170500a6,0 0 0 2px #6e3218,0 0 0 3px #e7b867,inset 0 0 0 3px #682012,inset 0 0 0 4px #d6a159}
+nav button:before{content:'';height:17vh;position:absolute;bottom:100%;width:3px;background:linear-gradient(90deg,#a2652f,#ffe595,#743812);z-index:-1}
+nav button:after{content:'';position:absolute;bottom:-9px;width:7px;height:9px;transform:rotate(45deg);background:linear-gradient(90deg,#99692b,#ffeeaf,#9a6217)}
+nav button:hover{transform:translateY(6px)}
+#music{left:6%}#give{right:6%}
+#music label,#music div{display:none}
+#music[aria-pressed=true] #slash{display:none}
+#music[aria-pressed=true] svg{filter:drop-shadow(0 0 5px #ffe880);animation:swing 1.4s alternate infinite}
+@keyframes swing{to{transform:rotate(-17deg)}}
+#deck{position:absolute;bottom:1.7%;left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:12px;height:7%;min-height:40px;white-space:nowrap;color:#ffdfa3;filter:drop-shadow(0 3px 4px #0a0000)}
+#today,#progress,#turn button{background:linear-gradient(#683319,#ffdb8a 5%,#a36932 11%,#301214 13%,#591a1a 48%,#260b0e 87%,#daa853 91%,#845129);border:1px solid #dca559;box-shadow:inset 0 0 6px #250707;letter-spacing:2px;font-family:"Songti SC",serif}
+#today{height:44px;padding:0 24px;font-size:16px;border-radius:7px;gap:12px}
+#today:before,#today:after{content:'✦';color:#d9a052;font-size:13px}
+#turn{display:contents}
+#turn button,#progress{width:43px;height:43px;border-radius:50%;background:radial-gradient(ellipse at 50% 25%,#8e4521,#3a1310 57%);box-shadow:inset 0 0 0 2px #461907,inset 0 0 0 3px #d5a361}
+#turn button:last-child{order:3}
+#progress{position:absolute;right:5.3%;bottom:3%;width:auto;border-radius:25px;padding:0 18px;font-size:13px}
+#progress b{font:italic 16px Georgia}#track{display:none}
+#desc{position:absolute;top:3%;left:25%;transform:translateX(-50%);color:#ffeac1;font:italic 18px Georgia}
+#inspect{display:none}.view #inspect{display:block;position:absolute;bottom:12%;left:50%;transform:translateX(-50%);width:min(475px,85vw);text-align:center;text-shadow:0 2px 8px #000;pointer-events:none}
+.view #stage{background:radial-gradient(ellipse 44% 57% at 50% 39%,#29455d99,#030d1dbf 76%,#02091470)}
+#inspect h2{margin:8px 0 12px;font:600 27px "Songti SC",serif;color:#ffdc96;letter-spacing:4px}
+#inspect p{font:16px/1.85 "Songti SC",serif;margin:4px auto;white-space:pre-line;max-height:17svh;overflow:auto;overflow-wrap:anywhere;pointer-events:auto}
+#inspect small{font:italic 18px Georgia;color:#edc889}
+#inspect em{display:block;margin-top:6px}
+.focusing #progress,.focusing #turn,.focusing #give,.focusing #desc{display:none}
+#stage.plain{inset:14% 22%;display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.plain button{background:#640f21;border:1px solid var(--gold);font:23px Georgia}
+@media(max-aspect-ratio:1/1){
+main{background-size:144% 100%}
+#music{left:7%}#give{right:7%}nav button{top:5%;width:42px}
+#desc{top:7%;left:50%;font-size:14px}
+#deck{bottom:7%;gap:10px}
+#progress{right:50%;transform:translateX(50%);bottom:1.25%;height:34px;border:0;background:none;box-shadow:none;text-shadow:0 1px 5px #160305}
+#today{font-size:14px;height:42px;padding:0 14px}
+main:before{background:radial-gradient(ellipse 49% 4% at 50% 81%,#0b0003d1,transparent)}
+#stage.plain{inset:15% 7%}
+.view #inspect{bottom:17%;width:84%}
+#inspect h2{font-size:22px}
+#inspect p{font-size:15px}
+}
+@media(max-height:650px){#inspect p{font-size:13px;line-height:1.5}#inspect h2{font-size:19px;margin:2px}}
+dialog{background:#fff2d8;color:#631125;border:0;width:min(410px,92vw);padding:40px 36px 32px;outline:1px solid #bb8a4b;outline-offset:-10px;text-align:center}
+dialog::backdrop{background:#25031277;backdrop-filter:blur(5px)}
+dialog[open]{animation:rise .45s ease-out}
+@keyframes rise{from{transform:translateY(47px) rotate(-4deg);opacity:0}}
+.close{position:absolute;right:16px;top:16px;width:32px;height:32px;font:26px Georgia}
+small{font:italic 22px Georgia}
+dialog p{line-height:1.95;white-space:pre-line;overflow-wrap:anywhere}
+h2{font:600 25px 'Songti SC',serif;overflow-wrap:anywhere}
+article .primary{background:#760d20;color:#fff1d4;margin-top:14px;height:44px}
+#list{display:grid;max-height:46vh;overflow:auto}
+#list button{padding:13px;border-bottom:1px dashed #c49368;overflow-wrap:anywhere}
+label{display:block;text-align:left;font-size:13px;margin:12px 0}
+input,textarea,select{display:block;width:100%;margin-top:4px;border:1px solid #d1b78f;border-radius:4px;background:#fffdf7;padding:8px;font-size:16px}
+textarea{height:85px}
+dialog{background:radial-gradient(ellipse at top,#fffcf0,#ffebc8);outline:1px solid #b48a56;box-shadow:inset 0 0 0 5px #fff6dd,inset 0 0 0 6px #cca56a,0 24px 80px #050e2199;color:#152d42;padding:42px}
+dialog::backdrop{background:#030b1c9c;backdrop-filter:blur(9px)}
+dialog small{font:italic 19px Georgia;color:#905728}
+dialog h2{letter-spacing:2px;color:#84142a}
+article p{font:16px/2 "Songti SC",serif}
+article .primary{border-radius:2px;color:#ffebbd}
+.jewel{display:block;width:140px;max-width:75%;margin:22px auto 12px;filter:drop-shadow(0 10px 8px #6b371638);animation:rise .52s}
+#list .jewel{margin:0;width:54px}
+#list button{justify-content:flex-start;text-align:left}
+#list button:hover,.close:hover{color:#a57228}
+
+article .primary{padding:0 28px;border:1px solid #b78953}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+main{background:radial-gradient(ellipse 60% 9% at 50% 91%,#b8412d66,transparent),radial-gradient(ellipse 48% 72% at 50% 47%,#ba3533 0%,#801328 45%,#460819 79%,#22050f 110%)}
+main:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.095;background:url("data:image/svg+xml,%3Csvg width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath filter='url(%23g)' d='M0 0h160v160H0z'/%3E%3C/svg%3E")}
+#dates{position:absolute;left:50%;top:57%;width:103svh;height:103svh;transform:translate(-50%,-50%);pointer-events:none}
+#dates:before,#dates:after{content:'';position:absolute;inset:0;border-radius:50%;border:1px solid #f6ca7f69;mask-image:linear-gradient(#000 0%,#000 69%,transparent 80%)}
+#dates:after{inset:6.7%;border:1px solid #f9d9a133}
+#ticks{position:absolute;inset:1%;border-radius:50%;background:repeating-conic-gradient(#ffdd9d8a 0deg .12deg,transparent .16deg 2deg);mask:radial-gradient(closest-side,transparent 98%,#000 98%);clip-path:inset(0 0 24%)}
+#dates button{pointer-events:auto;position:absolute;transform:translate(-50%,-50%);width:4.8svh;height:4.8svh;border-radius:50%;font:italic 2.6svh Georgia,serif;color:#eac485;letter-spacing:.02em;text-shadow:0 1px 3px #33110b}
+#dates button.active{border:1px solid #ffe394;background:linear-gradient(140deg,#fff6cc,#c2944a);color:#5b1017;text-shadow:none;box-shadow:0 0 15px #ffcc7e59}
+#dates button.done:after{content:"✦";font-size:10px;position:absolute;top:90%}
+#dates button.future{opacity:.58}
+.focusing #dates,.plainMode #dates{display:none}
+#stage{z-index:0}
+#dates{z-index:1}
+#stars{opacity:.54}
+.view #stage{background:radial-gradient(ellipse 48% 63% at 50% 37%,#ad394022,#27010a99)}
+#inspect p{text-wrap:pretty}
+#inspect{width:min(390px,83vw)}
+#pick{display:flex;align-items:center;gap:12px}#pick .jewel{width:48px;margin:2px}
+#progress{height:40px}
+@media(max-aspect-ratio:6/5){
+ #dates{left:50%;top:14%;height:56px;min-width:280px;width:min(78vw,52vh);display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;pointer-events:auto;mask-image:linear-gradient(90deg,transparent,black 14% 86%,transparent);padding:0 calc(min(39vw,26vh) - 19px);scroll-snap-type:x proximity}
+ #dates button{position:relative;left:auto!important;top:auto!important;transform:none;font-size:20px;flex:none;width:38px;height:38px;scroll-snap-align:center}
+ #dates:before,#dates:after,#ticks{display:none}
+ #desc{top:3%}
+ main{background:radial-gradient(ellipse 75% 60% at 50% 48%,#bc3033,#6c0d21 60%,#27050f)}
+}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:6/5){#dates{top:6%;width:26vw;left:24%;min-width:0;padding:0 8vw}}
+
+main:before{background:radial-gradient(ellipse min(38vh,48vw) 4% at 50% var(--base,88%),#110006eb 8%,#23010ba3 54%,transparent)}
+.view main:before,.focusing main:before{opacity:0}
+#inspect p{text-wrap:balance}
+#inspect h2{overflow-wrap:anywhere}
+#desc{max-width:42vw;text-align:center}
+@media(min-aspect-ratio:6/5){#dates{top:56%}#dates button{font-size:max(16px,2.65svh)}}
+@media(min-aspect-ratio:1/1) and (max-aspect-ratio:6/5){#dates{top:6%;left:26%;width:23vw}}
+@media(max-aspect-ratio:1/1){#dates{top:14%;left:50%;width:min(78vw,52vh)}}
+#paper{display:none;z-index:1}
+.keepsake #stage canvas{transform:translateX(-19vw);transition:transform .7s}
+.keepsake #inspect{left:31%;max-width:38vw}
+.keepsake #paper{position:absolute;display:block;top:47%;left:71%;transform:translate(-50%,-50%) rotate(4deg);width:min(32vw,53vh,430px);background:#fffdf6;padding:1em 1em 1.55em;color:#382c24;box-shadow:1px 12px 45px #1601068c;text-align:center;font-size:min(1.2vw,2vh);animation:develop .85s both}
+@keyframes develop{from{opacity:0;translate:-20% 10%;rotate:-13deg;filter:brightness(1.5)}}
+#paper:before{content:'';position:absolute;top:-.8em;left:39%;width:22%;height:2em;background:#c2a775ba;transform:rotate(-8deg)}
+#paper small{font:1em Georgia;letter-spacing:.1em}
+#paper h3{font:1.34em "Kaiti SC",serif;margin:.6em 0}
+#paper a,#paper button{display:inline-block;color:#17614c;border-bottom:1px dashed;text-decoration:none;font:1.05em/1.8 "Kaiti SC",serif}
+#paper button:disabled{color:#ac3428;transform:rotate(-4deg)}
+.drawing,.album{display:block;width:100%;height:auto;aspect-ratio:360/340;margin-top:.6em;background:#f7f3e8}
+.drawing text{stroke:none;fill:#412a23;text-anchor:middle;font-family:"Bradley Hand","Comic Sans MS",cursive}
+.vinyl{transform-origin:188px 164px;animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.album{position:relative;perspective:1000px;cursor:pointer}
+.album div,.album img{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;object-fit:cover}
+.cover{transform-origin:left;transition:transform .8s;backface-visibility:hidden}
+.cover i{position:absolute;top:13%;left:0;width:100%;color:#fff;font:2.5em 'Snell Roundhand',cursive}
+.album:not([data-page="0"])[data-page] .cover{transform:rotateY(-145deg)}
+.album .page img{transition:transform .75s}
+.album[data-page="1"] .page img{transform:scale(2.2);transform-origin:80% 31%}
+.album[data-page="2"] .page img{transform:scale(2.6);transform-origin:6% 62%}
+.album[data-page="3"] .page img{object-fit:contain}
+@media(max-aspect-ratio:1/1){
+.keepsake #stage canvas{transform:translateY(-30%) scale(.42)}
+.keepsake #paper{left:50%;top:48%;width:min(67vw,33svh);font-size:min(3vw,1.38svh)}
+.keepsake #inspect{left:50%;max-width:90%;bottom:15%;width:85%}
+.keepsake #inspect small,.keepsake #inspect h2{display:none}
+.keepsake #inspect p{max-height:10svh;font-size:14px}
+}
+
+@font-face{font-family:Caveat;src:url(assets/caveat.ttf);font-weight:400 700}
+@font-face{font-family:LongCang;src:url(assets/longcang.ttf)}
+#paper{--pen:Caveat,LongCang,cursive}
+#paper small{font:600 1.24em var(--pen);letter-spacing:.04em}
+#paper h3{font:1.65em/1.15 var(--pen);margin:.4em 0}
+#paper button,#paper a{font:1.38em/1.3 var(--pen)}
+.drawing text{font-family:var(--pen);font-weight:600}
+.drawing text:not([font-size="13"]){font-size:29px}
+.cover i{font:600 2.6em var(--pen);text-shadow:0 1px 6px #24457660;top:6%}
+#spin{left:calc(6% + clamp(44px,6vh,70px) + 17px);top:5%}
+#spin[aria-pressed=true] .spinmark{transform-origin:center;animation:spin 6s linear infinite}
+#spin[aria-pressed=true] .off,#spin[aria-pressed=false] .on,.focusing #spin,.plainMode #spin{display:none}
+@media(max-aspect-ratio:1/1){#spin{left:calc(7% + 56px);top:3%}}
+dialog:has(#studio){width:min(880px,96vw);padding:30px;max-height:94svh}
+#studio{text-align:left}#studio h2{margin:0 0 16px}
+#studio .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+#studio label{flex:1;min-width:108px;margin:6px 0}
+#studio button{padding:9px 12px;border:1px solid #c8a273;border-radius:6px;background:#fff8e6;color:#70172a;font-size:13px}
+#studio button:hover{background:#f5dda7}
+#studio .split{display:grid;grid-template-columns:1fr 1.15fr;gap:22px;margin:18px 0}
+#days{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin:10px 0}
+#days button{padding:8px 1px;display:grid;gap:3px;font:italic 16px Georgia}
+#days button.chosen,#studio #save{background:#80182c;color:white}
+#days button.changed{border-color:#9c132b;box-shadow:inset 0 -3px #cc8e45}
+#days .jewel{width:34px;margin:auto;animation:none}
+#studio output{font-size:12px;color:#80522e}
+#studio textarea{height:100px}
+#studio .note{font-size:12px;line-height:1.6;margin:10px 0}
+@media(max-width:680px){#studio .split{grid-template-columns:1fr;gap:2px}#days button{display:block;padding:6px}#days .jewel{display:none}dialog:has(#studio){padding:24px}}
+</style>
+
+<img id="sea" hidden src="assets/sea.svg" alt="海边"><main><aside id="paper"></aside><div id="stars"></div>
+<div id="stage" aria-label="左右拖动旋转，点日期打开抽屉"></div>
+<div id="dates" aria-label="十二月"><div id="ticks"></div></div><nav><button id="spin" aria-label="八音盒自转"><svg viewBox="0 0 24 24"><path class="spinmark" d="M3 10a9 9 0 0 1 16-4l1-4m0 4h-5M21 14a9 9 0 0 1-16 4l-1 4m0-4h5"/><path class="on" d="M10 9v6m4-6v6"/><path class="off" d="M10 9l5 3-5 3z"/></svg></button><button id="music" title="音乐开关" aria-label="播放音乐" aria-pressed="false"><div><i></i><i></i><i></i><i></i></div><label>音乐 · 关</label><svg viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 10l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/><path id="slash" d="M3 3l18 18" stroke-width="2"/></svg></button>
+<button id="give" aria-label="定制礼盒" title="定制礼盒"><svg viewBox="0 0 24 24"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C1 8 6-3 12 8c6-11 11 0 0 0Z"/></svg></button></nav>
+<div id="desc"></div>
+<div id="inspect" aria-live="polite"><small></small><h2></h2><p></p><em></em></div>
+<div id="deck"><div id="turn"><button aria-label="向左转"><svg viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></svg></button><button aria-label="向右转"><svg viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></svg></button></div>
+<button id="today"><span></span></button></div>
+<button id="progress" aria-label="我的珍藏"><svg viewBox="0 0 24 24"><path d="M2 9h20v11H2zM2 9l4-5h12l4 5M2 13h20M10 12h4v4h-4z"/></svg><span id="track"></span><b></b></button></main>
+<dialog><button class="close" aria-label="关闭">×</button><article></article></dialog>
+<script type="application/json" id="data">{}</script>
+<script src="assets/three.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),modal=$('dialog'),box=$('article')
+const cfg={id:'sideyard',...JSON.parse($('#data').textContent)}
+function motif(n){return cfg.items?.[n-1]||n}
+const storage='noel-'+cfg.id
+let opened=[]
+try{opened=JSON.parse(localStorage.getItem(storage)||'[]')}catch{}
+function day(){let d=new Date();return cfg.free||d.getFullYear()>cfg.year?24:d.getFullYear()<cfg.year||d.getMonth()<11?0:Math.min(d.getDate(),24)}
+function next(){let n=day();while(opened.includes(n)&&n)n--;return n}
+$('#desc').textContent=cfg.to?'致 '+cfg.to:''
+function refresh(){
+$('#track').innerHTML=Array.from({length:24},(_,i)=>opened.includes(i+1)?'<i class="lit"></i>':'<i></i>').join('')
+
+$('#progress b').textContent=opened.length+' / 24'
+$('#today span').textContent=!day()?'12 月 1 日开启':!next()?'查看我的礼物':cfg.free?'随机开启抽屉':'12 月 '+next()+' 日'
+}
+refresh()
+function show(html){box.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0}
+$('.close').onclick=()=>modal.close()
+modal.onclick=e=>{let r=modal.getBoundingClientRect();if(e.target===modal&&(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom))modal.close()}
+function card(n){
+if(n>day())show('<small>December '+n+'</small><h2>这只抽屉还锁着</h2><p>12 月 '+n+' 日，再来转动音乐盒吧。</p><button class="primary">知道啦</button>')
+else{
+if(!opened.includes(n)){opened.push(n);try{localStorage.setItem(storage,JSON.stringify(opened))}catch{};refresh()}
+show('<small>December '+n+'</small><h2></h2><p></p><p></p><button class="primary">放入珍藏</button>')
+$('article h2').before(jewel(motif(n)));$('article h2').textContent=cfg.gifts[n-1][0];$('article p').textContent=cfg.gifts[n-1][1];$('article p+p').textContent=cfg.from?'—— '+cfg.from:''
+}
+$('article button').onclick=()=>modal.close()
+}
+$('#progress').onclick=()=>{
+show('<small>Le Carrousel de Noël</small><h2>我的珍藏 · '+opened.length+' / 24</h2><div id="list"></div>')
+if(!opened.length)$('#list').textContent='打开抽屉，礼物会收藏在这里。'
+for(let n of opened){let b=document.createElement('button');b.textContent=n+' 日 · '+cfg.gifts[n-1][0];b.prepend(jewel(motif(n),128));b.onclick=()=>{modal.close();if(window.visit)window.visit(n);else card(n)};$('#list').append(b)}
+}
+
+</script>
+<script src="editor.js"></script>
+<script src="motifs.js"></script>
+<script src="music.js"></script>
+<script src="miniatures.js"></script>
+<script src="keepsakes.js"></script><script src="box.js"></script></html>
